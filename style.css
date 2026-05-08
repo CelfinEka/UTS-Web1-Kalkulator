@@ -1,0 +1,89 @@
+:root {
+    --bg-body: #f0f2f5;
+    --bg-calc: #ffffff;
+    --text-main: #2d3436;
+    --text-sub: #636e72;
+    --btn-default: #f8f9fa;
+    --btn-operator: #6c5ce7;
+    --btn-action: #00b894;
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+body.dark-theme {
+    --bg-body: #121212;
+    --bg-calc: #1e1e1e;
+    --text-main: #ffffff;
+    --text-sub: #b2bec3;
+    --btn-default: #2d2d2d;
+    --shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
+
+body {
+    background-color: var(--bg-body);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.student-info {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+}
+
+.student-info h1 { font-size: 1.2rem; letter-spacing: 2px; opacity: 0.8; }
+
+.calculator-card {
+    background: var(--bg-calc);
+    width: 350px;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+}
+
+.display-section {
+    text-align: right;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0,0,0,0.02);
+    border-radius: 15px;
+}
+
+#currentInput { font-size: 2.5rem; color: var(--text-main); font-weight: 600; overflow: hidden; }
+#prevAction { font-size: 1rem; color: var(--text-sub); min-height: 1.2rem; }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    border: none;
+    height: 65px;
+    border-radius: 18px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--btn-default);
+    color: var(--text-main);
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+
+.operator { background: var(--btn-operator); color: white; }
+.action-btn { background: var(--btn-action); color: white; grid-column: span 2; }
+.util { color: var(--btn-operator); }
+
+/* Switch Toggle Styling */
+.mode-switch { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 0.8rem; color: var(--text-sub); }
+.switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; }
+input:checked + .slider { background-color: var(--btn-operator); }
+input:checked + .slider:before { transform: translateX(20px); }
